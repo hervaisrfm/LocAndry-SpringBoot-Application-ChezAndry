@@ -1,0 +1,196 @@
+/* ═══════════════════════════════════════════
+   SIDEBAR — LocAndry Premium Light UI
+═══════════════════════════════════════════ */
+
+/* ── tokens already declared in Header.css ──
+   Import Header.css before Sidebar.css, or
+   duplicate :root block if used standalone.   */
+
+.sidebar {
+  position: relative;
+  height: calc(100vh - 64px);
+  background: #f8fafb;
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font-family: 'DM Sans', sans-serif;
+  flex-shrink: 0;
+  transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ── Collapse toggle ── */
+.sidebar-toggle {
+  position: absolute;
+  top: 18px;
+  right: -13px;
+  z-index: 10;
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  border: 1px solid var(--border-md);
+  border-radius: 50%;
+  color: var(--brand-700);
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.2s ease;
+}
+
+.sidebar-toggle:hover {
+  background: var(--brand-50);
+  border-color: var(--brand-600);
+  color: var(--brand-800);
+  box-shadow: var(--shadow-md);
+  transform: scale(1.08);
+}
+
+/* ── Section label ── */
+.sidebar-brand {
+  padding: 18px 16px 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.sidebar-brand-label {
+  font-family: 'Syne', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+/* ── Nav ── */
+.sidebar-nav {
+  flex: 1;
+  padding: 10px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-md) transparent;
+}
+
+.sidebar-nav::-webkit-scrollbar { width: 4px; }
+.sidebar-nav::-webkit-scrollbar-track { background: transparent; }
+.sidebar-nav::-webkit-scrollbar-thumb {
+  background: var(--border-md);
+  border-radius: 4px;
+}
+
+/* ── Nav link ── */
+.sidebar-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  text-decoration: none;
+  color: var(--text-secondary);
+  min-height: 44px;
+  transition: background 0.18s ease, color 0.18s ease;
+  overflow: hidden;
+}
+
+.sidebar-link:hover {
+  background: #eef2f6;
+  color: var(--brand-800);
+}
+
+/* Active */
+.sidebar-link.active {
+  background: var(--brand-100);
+  color: var(--brand-800);
+}
+
+/* Left accent bar on active */
+.sidebar-link.active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 22px;
+  background: var(--brand-800);
+  border-radius: 0 3px 3px 0;
+}
+
+/* ── Icon box ── */
+.sidebar-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: rgba(44, 62, 80, 0.05);
+  border: 1px solid var(--border);
+  transition: all 0.18s ease;
+  color: inherit;
+}
+
+.sidebar-link:hover .sidebar-icon {
+  background: rgba(44, 62, 80, 0.09);
+  border-color: var(--border-md);
+}
+
+.sidebar-link.active .sidebar-icon {
+  background: #ffffff;
+  border-color: var(--border-md);
+  box-shadow: var(--shadow-xs);
+  color: var(--brand-800);
+}
+
+/* ── Label ── */
+.sidebar-label {
+  font-size: 13.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: 0.005em;
+}
+
+/* ── Footer ── */
+.sidebar-footer {
+  padding: 10px 8px;
+  border-top: 1px solid var(--border);
+}
+
+.sidebar-version {
+  font-size: 10px;
+  color: var(--text-muted);
+  text-align: center;
+  padding: 5px 0;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+/* ── Mobile ── */
+@media (max-width: 768px) {
+  .sidebar {
+    position: fixed;
+    left: 0;
+    top: 58px;
+    height: calc(100vh - 58px);
+    z-index: 99;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    box-shadow: none;
+  }
+
+  .sidebar.mobile-open {
+    transform: translateX(0);
+    box-shadow: 6px 0 30px rgba(44, 62, 80, 0.15);
+  }
+}

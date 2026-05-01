@@ -1,0 +1,132 @@
+.reconnect-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  backdrop-filter: blur(4px);
+}
+
+.reconnect-modal {
+  background: white;
+  border-radius: 16px;
+  width: 90%;
+  max-width: 450px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+}
+
+.reconnect-header {
+  background: #e74c3c;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: white;
+}
+
+.reconnect-icon {
+  font-size: 28px;
+}
+
+.reconnect-header h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  flex: 1;
+}
+
+.reconnect-close {
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+  padding: 5px;
+  display: flex;
+  align-items: center;
+  opacity: 0.8;
+  transition: opacity 0.3s;
+}
+
+.reconnect-close:hover {
+  opacity: 1;
+}
+
+.reconnect-body {
+  padding: 24px;
+}
+
+.reconnect-body p {
+  color: #666;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+.reconnect-form .form-group {
+  margin-bottom: 16px;
+}
+
+.reconnect-form label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 500;
+  color: #333;
+  font-size: 13px;
+}
+
+.reconnect-form input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: 'Poppins', sans-serif;
+  transition: border-color 0.3s;
+}
+
+.reconnect-form input:focus {
+  outline: none;
+  border-color: #3498DB;
+}
+
+.reconnect-error {
+  background: #fee;
+  color: #e74c3c;
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 13px;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.reconnect-btn {
+  width: 100%;
+  padding: 12px;
+  background: #2C3E50;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background 0.3s;
+  margin-top: 8px;
+}
+
+.reconnect-btn:hover {
+  background: #1a2a3a;
+}
+
+.reconnect-btn:disabled {
+  background: #95a5a6;
+  cursor: not-allowed;
+}

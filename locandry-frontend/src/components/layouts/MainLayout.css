@@ -1,0 +1,72 @@
+/* ═══════════════════════════════════════════
+   MAIN LAYOUT — LocAndry Premium Light UI
+═══════════════════════════════════════════ */
+
+/* ── App shell ── */
+.app {
+  min-height: 100vh;
+  background: var(--brand-50, #f4f7fa);
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Main container : sidebar + content ── */
+.main-container {
+  display: flex;
+  flex: 1;
+  /* soustrait la hauteur du header (64px) */
+  min-height: calc(100vh - 64px);
+  overflow: hidden;
+}
+
+/* ── Zone de contenu principal ── */
+.content {
+  flex: 1;
+  padding: 28px 32px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  /* scroll fluide */
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-md, rgba(44,62,80,0.16)) transparent;
+  /* séparation visuelle légère avec la sidebar */
+  background: var(--brand-50, #f4f7fa);
+}
+
+.content::-webkit-scrollbar {
+  width: 5px;
+}
+
+.content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.content::-webkit-scrollbar-thumb {
+  background: var(--border-md, rgba(44,62,80,0.16));
+  border-radius: 4px;
+}
+
+.content::-webkit-scrollbar-thumb:hover {
+  background: var(--brand-600, #4a6278);
+}
+
+/* ── Responsive tablette ── */
+@media (max-width: 1024px) {
+  .content {
+    padding: 22px 24px;
+  }
+}
+
+/* ── Responsive mobile ── */
+@media (max-width: 768px) {
+  .main-container {
+    min-height: calc(100vh - 58px);
+    position: relative;
+  }
+
+  .content {
+    padding: 16px;
+    /* occupe tout la largeur sur mobile (sidebar en overlay) */
+    width: 100%;
+  }
+}

@@ -1,0 +1,254 @@
+/* ═══════════════════════════════════════════
+   NOTIFICATION DROPDOWN — LocAndry (version fond sombre)
+═══════════════════════════════════════════ */
+
+/* ── Wrapper ── */
+.notification-dropdown {
+  position: relative;
+}
+
+/* ── Bell button — adapté au fond dégradé ── */
+.notification-btn {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  color: rgba(255, 255, 255, 0.9);
+  cursor: pointer;
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+.notification-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.35);
+  color: white;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+}
+
+/* Quand il y a des notifications : icône plus visible */
+.notification-btn.has-notifications {
+  color: white;
+}
+
+/* ── Badge rouge ── */
+.notification-badge {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  background: #e74c3c;
+  color: #ffffff;
+  font-size: 9px;
+  font-weight: 700;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid #ffffff;
+  line-height: 1;
+  pointer-events: none;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+/* ── Dropdown panel (reste blanc) ── */
+.dropdown-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 340px;
+  max-height: 460px;
+  background: #ffffff;
+  border: 1px solid var(--border, rgba(44,62,80,0.12));
+  border-radius: 14px;
+  box-shadow:
+    0 8px 30px rgba(0, 0, 0, 0.15),
+    0 2px 8px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+  overflow: hidden;
+  font-family: 'DM Sans', sans-serif;
+}
+
+/* ── Header du dropdown ── */
+.dropdown-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 16px 12px;
+  border-bottom: 1px solid var(--border, rgba(44,62,80,0.1));
+  background: var(--brand-50, #f0f4f8);
+}
+
+.dropdown-header h3 {
+  margin: 0;
+  font-family: 'Syne', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--brand-800, #2C3E50);
+}
+
+.mark-all-read {
+  background: none;
+  border: none;
+  color: var(--accent, #3498db);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 4px 9px;
+  border-radius: 6px;
+  transition: background 0.2s ease;
+}
+
+.mark-all-read:hover {
+  background: var(--accent-lt, #eaf5fb);
+}
+
+/* ── Contenu scrollable ── */
+.dropdown-content {
+  max-height: 380px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border, rgba(44,62,80,0.12)) transparent;
+}
+
+.dropdown-content::-webkit-scrollbar { width: 4px; }
+.dropdown-content::-webkit-scrollbar-track { background: transparent; }
+.dropdown-content::-webkit-scrollbar-thumb {
+  background: var(--border, rgba(44,62,80,0.12));
+  border-radius: 4px;
+}
+
+/* ── État chargement ── */
+.loading-notifications {
+  padding: 40px 20px;
+  text-align: center;
+  color: var(--text-muted, #94a3b2);
+  font-size: 13px;
+}
+
+/* ── État vide ── */
+.empty-notifications {
+  padding: 40px 20px;
+  text-align: center;
+  color: var(--text-muted, #94a3b2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.empty-notifications svg {
+  color: var(--border-md, rgba(44,62,80,0.2));
+}
+
+.empty-notifications p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-muted, #94a3b2);
+}
+
+/* ── Item notification ── */
+.notification-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid rgba(44,62,80,0.06);
+  transition: background 0.18s ease;
+  position: relative;
+}
+
+.notification-item:last-child {
+  border-bottom: none;
+}
+
+.notification-item:hover {
+  background: var(--brand-50, #f0f4f8);
+}
+
+/* ── Icône type ── */
+.notification-icon {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--brand-50, #f0f4f8);
+  border: 1px solid var(--border, rgba(44,62,80,0.1));
+}
+
+.icon-success { color: #27ae60; }
+.icon-warning { color: #f39c12; }
+.icon-info    { color: #3498db; }
+
+/* ── Contenu texte ── */
+.notification-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.notification-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+  gap: 8px;
+}
+
+.notification-type {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--brand-700, #34495e);
+}
+
+.notification-date {
+  font-size: 11px;
+  color: var(--text-muted, #94a3b2);
+  white-space: nowrap;
+}
+
+.notification-message {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-secondary, #5a6a7a);
+  line-height: 1.45;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+/* ── Bouton fermer ── */
+.notification-close {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-muted, #94a3b2);
+  border-radius: 6px;
+  transition: all 0.18s ease;
+  align-self: center;
+}
+
+.notification-close:hover {
+  color: #e74c3c;
+  background: #fdf2f1;
+}

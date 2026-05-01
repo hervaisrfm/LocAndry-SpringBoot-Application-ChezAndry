@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Alerte paiement en retard</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f5f5f5; margin: 0; padding: 20px; }
+        .container { max-width: 600px; margin: 0 auto; background-color: #ffffff; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); overflow: hidden; }
+        .header { background-color: #e74c3c; color: white; padding: 20px; text-align: center; }
+        .header h1 { margin: 0; font-size: 24px; }
+        .content { padding: 30px; }
+        .info { background-color: #fff3e0; padding: 15px; border-radius: 5px; margin: 20px 0; border-left: 4px solid #e74c3c; }
+        .montant { font-size: 24px; font-weight: bold; color: #e74c3c; margin: 15px 0; }
+        .footer { background-color: #f5f5f5; padding: 15px; text-align: center; font-size: 12px; color: #666; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>LOCANDRY</h1>
+            <p>⚠️ Alerte de retard de paiement</p>
+        </div>
+        
+        <div class="content">
+            <p>Bonjour <strong th:text="${locatairePrenom} + ' ' + ${locataireNom}"></strong>,</p>
+            <p>Nous n'avons pas reçu votre paiement de loyer pour le mois <strong th:text="${mois} + ' ' + ${annee}"></strong>.</p>
+            
+            <div class="info">
+                <p><strong>Logement :</strong> <span th:text="${logementNumero}"></span></p>
+                <p><strong>Période concernée :</strong> <span th:text="${mois} + ' ' + ${annee}"></span></p>
+                <p><strong>Date limite de paiement :</strong> <span th:text="${dateLimite}"></span></p>
+            </div>
+            
+            <div class="montant">
+                Montant dû : <span th:text="${montant}"></span>
+            </div>
+            
+            <p>Veuillez régulariser votre situation dans les plus brefs délais.</p>
+            <p>Pour effectuer votre paiement, contactez votre propriétaire.</p>
+            
+            <p>Cordialement,<br><strong>L'équipe LOCANDRY</strong></p>
+        </div>
+        
+        <div class="footer">
+            <p>Ce message est automatique, merci de ne pas y répondre.</p>
+            <p>© 2026 LOCANDRY - Tous droits réservés</p>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,56 @@
+.contrat-list {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.toggle-actifs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  color: #666;
+}
+
+.toggle-actifs input {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+}
+
+.btn-terminer {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 5px;
+  border-radius: 4px;
+  color: #27AE60;
+  transition: all 0.3s;
+}
+
+.btn-terminer:hover {
+  background: #e8f5e9;
+}
+
+.btn-resilier {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 5px;
+  border-radius: 4px;
+  color: #F39C12;
+  transition: all 0.3s;
+}
+
+.btn-resilier:hover {
+  background: #fff3e0;
+}
+
+.actions {
+  display: flex;
+  gap: 5px;
+  justify-content: center;
+  flex-wrap: wrap;
+}

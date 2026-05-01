@@ -1,0 +1,59 @@
+.paiement-form .form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.paiement-form .form-group {
+  margin-bottom: 20px;
+}
+
+.paiement-form label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 500;
+  color: #333;
+  font-size: 14px;
+}
+
+.paiement-form small {
+  display: block;
+  margin-top: 5px;
+  font-size: 11px;
+  color: #27AE60;
+}
+
+.paiement-form select,
+.paiement-form input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: 'Poppins', sans-serif;
+  transition: border-color 0.3s;
+}
+
+.paiement-form select:focus,
+.paiement-form input:focus {
+  outline: none;
+  border-color: #3498DB;
+}
+
+.input-icon {
+  position: relative;
+}
+
+.input-icon-left {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #999;
+  pointer-events: none;
+}
+
+.input-icon input,
+.input-icon select {
+  padding-left: 40px; /* espace pour l’icône */
+}

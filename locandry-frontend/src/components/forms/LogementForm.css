@@ -1,0 +1,69 @@
+.logement-form .form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.logement-form .form-group {
+  margin-bottom: 20px;
+}
+
+.logement-form label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 500;
+  color: #333;
+  font-size: 14px;
+}
+
+.input-icon {
+  position: relative;
+}
+
+.input-icon-left {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #999;
+  font-size: 18px;
+  pointer-events: none;
+}
+
+.input-icon select,
+.input-icon input,
+.input-icon textarea {
+  width: 100%;
+  padding: 12px 12px 12px 40px;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: 'Poppins', sans-serif;
+  transition: border-color 0.3s;
+}
+
+.input-icon textarea {
+  resize: vertical;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+.input-icon select {
+  appearance: none;
+  background: white;
+  cursor: pointer;
+}
+
+.input-icon select:focus,
+.input-icon input:focus,
+.input-icon textarea:focus {
+  outline: none;
+  border-color: #3498DB;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
